@@ -53,6 +53,66 @@
   }
 }
 
+/* ─────────────── FX layer 1: default motion (everyone) ───────────────
+   Progressive only: unsupported browsers and reduced-motion visitors see
+   the plain, fully visible page. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: wd-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+
+  .shimmer-text {
+    background-image: linear-gradient(
+      100deg,
+      #01696f 0%,
+      #01696f 35%,
+      #6fb4b6 50%,
+      #01696f 65%,
+      #01696f 100%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: wd-shimmer 6s ease-in-out infinite;
+  }
+  .dark .shimmer-text {
+    background-image: linear-gradient(
+      100deg,
+      #9bcccd 0%,
+      #9bcccd 35%,
+      #e6f3f3 50%,
+      #9bcccd 65%,
+      #9bcccd 100%
+    );
+  }
+}
+
+@keyframes wd-reveal {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes wd-shimmer {
+  0%,
+  100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0% 0;
+  }
+}
+
 @layer utilities {
   /* Touch target helper — min 44x44px per design rules */
   .touch-target {

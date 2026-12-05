@@ -17,7 +17,7 @@ const inter = Inter({
   display: 'swap',
 })
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://welshdog.designs'
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://welshdog.shop'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
