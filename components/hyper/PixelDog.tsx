@@ -29,8 +29,7 @@ export function PixelDog({
       viewBox="0 0 16 12"
       shapeRendering="crispEdges"
       className={className}
-      role="img"
-      aria-label={title}
+      {...(title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true })}
     >
       {ART.flatMap((row, y) =>
         row.split('').map((ch, x) =>

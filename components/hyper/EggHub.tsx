@@ -217,7 +217,7 @@ export function EggHub() {
             <button
               type="button"
               onClick={() => dialog.current?.close()}
-              className="touch-target -mr-2 -mt-2 inline-flex items-center justify-center rounded-lg text-lg text-neutral-500 hover:bg-brand/10"
+              className="touch-target -mr-2 -mt-2 inline-flex items-center justify-center rounded-lg text-lg text-neutral-600 dark:text-neutral-400 hover:bg-brand/10"
               aria-label="Close"
             >
               ✕

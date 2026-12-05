@@ -20,12 +20,16 @@ export async function generateMetadata(
   const params = await props.params;
   const product = await getProductBySlug(params.slug)
   if (!product) return { title: 'Product not found' }
+  // Some products have an empty description; search results still need one.
+  const description =
+    product.description?.trim() ||
+    `${product.name} from WelshDog Designs. Made to order in South Wales, ships worldwide.`
   return {
     title: product.name,
-    description: product.description ?? undefined,
+    description,
     openGraph: {
       title: product.name,
-      description: product.description ?? undefined,
+      description,
       images: product.images?.length
         ? [product.images[0]]
         : [ogImage(product.name, product.category)],
@@ -97,7 +101,7 @@ export default async function ProductPage(
                 </ButtonLink>
               </div>
 
-              <p className="mt-4 inline-flex items-center gap-2 text-sm text-neutral-500">
+              <p className="mt-4 inline-flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
                 <Truck className="h-4 w-4" /> Printed &amp; shipped on demand by
                 Teemill · ships worldwide
               </p>
@@ -110,7 +114,7 @@ export default async function ProductPage(
                     <Check className="h-4 w-4" /> In stock
                   </span>
                 ) : (
-                  <span className="text-neutral-500">Currently unavailable</span>
+                  <span className="text-neutral-600 dark:text-neutral-400">Currently unavailable</span>
                 )}
               </p>
 
@@ -118,7 +122,7 @@ export default async function ProductPage(
                 <BuyButton productId={product.id} inStock={inStock} />
               </div>
 
-              <p className="mt-4 inline-flex items-center gap-2 text-sm text-neutral-500">
+              <p className="mt-4 inline-flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
                 <Truck className="h-4 w-4" /> Made to order in South Wales ·
                 ships worldwide
               </p>

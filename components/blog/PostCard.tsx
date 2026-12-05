@@ -15,7 +15,7 @@ export function PostCard({ post }: { post: PostMeta }) {
         <div className="flex items-center gap-3">
           <Badge>{post.category}</Badge>
           {post.date && (
-            <time className="text-xs text-neutral-500" dateTime={post.date}>
+            <time className="text-xs text-neutral-600 dark:text-neutral-400" dateTime={post.date}>
               {formatDate(post.date)}
             </time>
           )}

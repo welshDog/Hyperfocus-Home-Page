@@ -120,7 +120,7 @@ export function CommentSection({
               className="w-full resize-y rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-brand focus:outline-none dark:border-white/10 dark:bg-white/5 dark:text-neutral-100"
             />
             {body.length > BODY_MAX - 100 && (
-              <span className="absolute bottom-2 right-2 text-[10px] tabular-nums text-neutral-400">
+              <span className="absolute bottom-2 right-2 text-[10px] tabular-nums text-neutral-600 dark:text-neutral-400">
                 {BODY_MAX - body.length}
               </span>
             )}
@@ -132,7 +132,7 @@ export function CommentSection({
               {error}
             </p>
           ) : (
-            <span className="text-xs text-neutral-400">
+            <span className="text-xs text-neutral-600 dark:text-neutral-400">
               Be sound — no links, keep it friendly.
             </span>
           )}
@@ -162,7 +162,7 @@ export function CommentSection({
             ))}
           </div>
         ) : comments.length === 0 ? (
-          <p className="text-sm text-neutral-500 dark:text-neutral-400">
+          <p className="text-sm text-neutral-600 dark:text-neutral-400">
             No comments yet — be the first to say something.
           </p>
         ) : (
@@ -172,7 +172,7 @@ export function CommentSection({
                 <span className="font-semibold text-neutral-900 dark:text-neutral-100">
                   {c.displayName}
                 </span>{' '}
-                <span className="text-xs text-neutral-400">
+                <span className="text-xs text-neutral-600 dark:text-neutral-400">
                   · {timeAgo(c.createdAt)}
                 </span>
               </p>

@@ -34,7 +34,7 @@ export default async function HomePage() {
             Original 3D-printed gear, personalised gifts, and honest writing —
             plus the shop engine that powers it all, ready for you to own.
           </p>
-          <p className="mt-4 text-sm font-medium text-neutral-500 dark:text-neutral-400">
+          <p className="mt-4 text-sm font-medium text-neutral-600 dark:text-neutral-400">
             3D prints, mugs, gifts, and bundles made in South Wales.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

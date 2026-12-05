@@ -145,7 +145,7 @@ export function MusicPlaylist({ tracks }: { tracks: PublicTrack[] }) {
                 <p className="truncate font-heading text-sm font-semibold sm:text-base">
                   {track.title}
                 </p>
-                <p className="truncate text-xs text-neutral-500 dark:text-neutral-400 sm:text-sm">
+                <p className="truncate text-xs text-neutral-600 dark:text-neutral-400 sm:text-sm">
                   {track.artist}
                   <span className="mx-1.5 text-neutral-300 dark:text-neutral-600">
                     ·
@@ -157,7 +157,7 @@ export function MusicPlaylist({ tracks }: { tracks: PublicTrack[] }) {
               </div>
 
               <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-                <span className="hidden text-xs tabular-nums text-neutral-400 sm:block">
+                <span className="hidden text-xs tabular-nums text-neutral-600 dark:text-neutral-400 sm:block">
                   {isActive
                     ? `${formatTime(time)} / ${formatTime(duration || track.durationSeconds)}`
                     : formatTime(track.durationSeconds)}
@@ -170,10 +170,10 @@ export function MusicPlaylist({ tracks }: { tracks: PublicTrack[] }) {
                   type="button"
                   onClick={() => toggleComments(track.id)}
                   aria-expanded={commentsOpen}
-                  aria-label={`${commentsOpen ? 'Hide' : 'Show'} comments for ${track.title}`}
+                  aria-controls={commentsOpen ? `comments-${track.id}` : undefined}
                   className={cn(
                     'inline-flex h-11 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-medium tabular-nums',
-                    'text-neutral-500 hover:text-brand dark:text-neutral-400 dark:hover:text-brand-200',
+                    'text-neutral-600 hover:text-brand dark:text-neutral-400 dark:hover:text-brand-200',
                     'active:scale-[0.96] transition-[transform,color] duration-150',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60',
                     commentsOpen && 'text-brand dark:text-brand-200',
@@ -181,6 +181,9 @@ export function MusicPlaylist({ tracks }: { tracks: PublicTrack[] }) {
                 >
                   <MessageSquare className="h-5 w-5" aria-hidden />
                   <span>{commentCount}</span>
+                  <span className="sr-only">
+                    {` ${commentCount === 1 ? 'comment' : 'comments'} on ${track.title}`}
+                  </span>
                 </button>
               </div>
             </div>
@@ -195,7 +198,7 @@ export function MusicPlaylist({ tracks }: { tracks: PublicTrack[] }) {
             )}
 
             {commentsOpen && (
-              <div className="mt-4">
+              <div id={`comments-${track.id}`} className="mt-4">
                 <CommentSection
                   trackId={track.id}
                   onPosted={() =>
@@ -211,7 +214,7 @@ export function MusicPlaylist({ tracks }: { tracks: PublicTrack[] }) {
         )
       })}
 
-      <audio ref={audioRef} preload="metadata" />
+      <audio ref={audioRef} preload="none" />
     </div>
   )
 }

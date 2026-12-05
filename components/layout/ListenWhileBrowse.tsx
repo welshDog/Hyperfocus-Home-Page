@@ -20,6 +20,10 @@ export function ListenWhileBrowse({
   const [duration, setDuration] = useState(0)
 
   const current = tracks[index] ?? null
+  // The player sits on every page. Until someone presses play it has no
+  // src, so browsers can't download the song in the background (Chrome
+  // ignores preload="none" in some cases and fetched megabytes per page).
+  const activated = useRef(false)
 
   // Easter egg: 3 quick clicks on the heading play the secret anthem.
   const headingClicks = useRef<number[]>([])
@@ -69,7 +73,7 @@ export function ListenWhileBrowse({
     if (!el) return
     setTime(0)
     setDuration(0)
-    if (!current) return
+    if (!current || !activated.current) return
     el.src = current.audioUrl
     el.load()
     if (isPlaying) {
@@ -86,6 +90,10 @@ export function ListenWhileBrowse({
       el.pause()
       setIsPlaying(false)
       return
+    }
+    if (!activated.current) {
+      activated.current = true
+      el.src = current.audioUrl
     }
     void el.play().then(
       () => setIsPlaying(true),
@@ -114,7 +122,7 @@ export function ListenWhileBrowse({
                 {current.title}
               </p>
               <div className="flex items-center gap-1">
-                <p className="truncate text-xs text-neutral-500 dark:text-neutral-400">
+                <p className="truncate text-xs text-neutral-600 dark:text-neutral-400">
                   {current.artist}
                 </p>
                 <LikeButton
@@ -165,7 +173,7 @@ export function ListenWhileBrowse({
         />
       </div>
 
-      <audio ref={audioRef} preload="metadata" />
+      <audio ref={audioRef} preload="none" />
     </div>
   )
 }

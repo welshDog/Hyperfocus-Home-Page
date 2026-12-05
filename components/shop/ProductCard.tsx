@@ -31,7 +31,7 @@ export function ProductCard({ product }: { product: Product }) {
               className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="flex h-full items-center justify-center text-neutral-400">
+            <div className="flex h-full items-center justify-center text-neutral-600 dark:text-neutral-400">
               <ImageIcon className="h-10 w-10" />
             </div>
           )}
@@ -46,7 +46,7 @@ export function ProductCard({ product }: { product: Product }) {
             <p className="text-lg font-bold text-brand dark:text-brand-200">
               {formatPrice(product.price)}
             </p>
-            <span className="inline-flex items-center gap-1 text-sm font-medium text-neutral-500 transition-colors group-hover:text-brand dark:text-neutral-400 dark:group-hover:text-brand-200">
+            <span className="inline-flex items-center gap-1 text-sm font-medium text-neutral-600 transition-colors group-hover:text-brand dark:text-neutral-400 dark:group-hover:text-brand-200">
               View
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </span>
