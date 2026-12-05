@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ImageIcon, ArrowRight } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
+import { TiltCard } from '@/components/fx/TiltCard'
 import { Badge } from '@/components/ui/Badge'
 import { formatPrice } from '@/lib/utils'
 import { productVtName } from '@/lib/hyper/links'
@@ -15,6 +16,7 @@ export function ProductCard({ product }: { product: Product }) {
       href={`/shop/${product.slug}`}
       className="group block focus-visible:outline-none rounded-2xl"
     >
+      <TiltCard>
       <Card interactive className="overflow-hidden h-full flex flex-col">
         <div
           className="relative aspect-square bg-neutral-100 dark:bg-neutral-800"
@@ -51,6 +53,7 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
         </div>
       </Card>
+      </TiltCard>
     </Link>
   )
 }
