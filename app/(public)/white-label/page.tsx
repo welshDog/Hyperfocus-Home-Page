@@ -109,12 +109,12 @@ export default function WhiteLabelPage() {
                 <h3 className="font-heading text-xl font-bold">{tier.name}</h3>
                 {tier.featured && <Badge>Most popular</Badge>}
               </div>
-              <p className="mt-1 text-sm text-neutral-500">{tier.tagline}</p>
+              <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{tier.tagline}</p>
 
               <p className="mt-5 text-3xl font-bold text-brand dark:text-brand-200">
                 {tier.price}
               </p>
-              <p className="text-xs text-neutral-500">
+              <p className="text-xs text-neutral-600 dark:text-neutral-400">
                 {tier.priceNote} · {tier.timeline}
               </p>
 
@@ -144,11 +144,11 @@ export default function WhiteLabelPage() {
       {/* Tier comparison */}
       <section className="mt-16">
         <h2 className="text-2xl font-bold sm:text-3xl">Compare tiers</h2>
-        <p className="mt-2 text-sm text-neutral-500">
+        <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
           One-off pricing, no subscriptions. Not sure which fits? Book a demo
           and I&apos;ll point you to the right one.
         </p>
-        <div className="mt-6 overflow-x-auto">
+        <div className="mt-6 overflow-x-auto rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60" tabIndex={0} role="region" aria-label="Compare tiers table">
           <table className="w-full min-w-[720px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-black/10 dark:border-white/10">
@@ -173,15 +173,15 @@ export default function WhiteLabelPage() {
                   </td>
                   <td className="py-4 pr-4 font-semibold text-brand dark:text-brand-200">
                     {tier.price}
-                    <span className="block text-xs font-normal text-neutral-500">
+                    <span className="block text-xs font-normal text-neutral-600 dark:text-neutral-400">
                       {tier.priceNote}
                     </span>
                   </td>
                   <td className="py-4 pr-4 text-neutral-600 dark:text-neutral-400">
                     {tier.summary}
                   </td>
-                  <td className="py-4 pr-4 text-neutral-500">{tier.timeline}</td>
-                  <td className="py-4 text-neutral-500">{tier.support}</td>
+                  <td className="py-4 pr-4 text-neutral-600 dark:text-neutral-400">{tier.timeline}</td>
+                  <td className="py-4 text-neutral-600 dark:text-neutral-400">{tier.support}</td>
                 </tr>
               ))}
             </tbody>

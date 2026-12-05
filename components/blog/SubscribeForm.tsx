@@ -50,7 +50,7 @@ export function SubscribeForm() {
     <form onSubmit={onSubmit} className="flex flex-col gap-2">
       <div className="flex flex-col gap-2 sm:flex-row">
         <div className="relative flex-1">
-          <Mail className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-neutral-400" />
+          <Mail className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-neutral-600 dark:text-neutral-400" />
           <input
             type="email"
             required

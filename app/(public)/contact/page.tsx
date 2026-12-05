@@ -36,7 +36,7 @@ export default function ContactPage() {
           <div className="flex items-start gap-3">
             <MessageSquare className="mt-0.5 h-5 w-5 text-brand dark:text-brand-200" />
             <span>Want a shop like this? See the{' '}
-              <a href="/white-label" className="text-brand hover:underline dark:text-brand-200">white-label service</a>.
+              <a href="/white-label" className="text-brand underline underline-offset-2 hover:decoration-2 dark:text-brand-200">white-label service</a>.
             </span>
           </div>
           <div className="flex items-start gap-3">

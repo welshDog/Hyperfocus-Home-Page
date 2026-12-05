@@ -21,7 +21,7 @@ const SPONSOR_LINKS = [
     emoji: '☕',
     tiers: 'Any amount, anytime',
     cta: 'Support on Ko-fi',
-    accent: 'bg-[#FF5E5B] hover:bg-[#e54e4b] text-white',
+    accent: 'bg-[#d33b38] hover:bg-[#bd3431] text-white',
     badge: 'One-time OK',
   },
   {
@@ -32,7 +32,7 @@ const SPONSOR_LINKS = [
     emoji: '🎨',
     tiers: '$3 · $8 · $20 · $50 /mo',
     cta: 'Join on Patreon',
-    accent: 'bg-[#FF424D] hover:bg-[#e53a45] text-white',
+    accent: 'bg-[#d92b36] hover:bg-[#c22631] text-white',
     badge: 'Perks included',
   },
 ]
@@ -42,7 +42,7 @@ export function SponsorSection() {
     <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16">
       {/* Header */}
       <div className="text-center mb-10">
-        <span className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 px-3 py-1 text-xs font-semibold text-pink-600 dark:text-pink-300 mb-4">
+        <span className="inline-flex items-center gap-2 rounded-full bg-pink-500/10 px-3 py-1 text-xs font-semibold text-pink-700 dark:text-pink-300 mb-4">
           <Heart className="h-3.5 w-3.5" />
           Support the Empire
         </span>
@@ -85,7 +85,7 @@ export function SponsorSection() {
               </p>
 
               {/* Tiers */}
-              <p className="text-xs font-mono font-medium text-neutral-500 dark:text-neutral-400">
+              <p className="text-xs font-mono font-medium text-neutral-600 dark:text-neutral-400">
                 {s.tiers}
               </p>
 
@@ -104,7 +104,7 @@ export function SponsorSection() {
       </div>
 
       {/* Bottom message */}
-      <p className="mt-8 text-center text-sm text-neutral-500 dark:text-neutral-400">
+      <p className="mt-8 text-center text-sm text-neutral-600 dark:text-neutral-400">
         Every £/$ goes straight into keeping the machine running.
         Even a £3/month makes a real difference.
         <span className="ml-1">💪♾️</span>

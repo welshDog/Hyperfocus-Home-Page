@@ -60,7 +60,7 @@ export default async function BlogPost(
           <div className="flex flex-wrap items-center gap-3">
             <Badge>{post.category}</Badge>
             {post.date && (
-              <time className="text-sm text-neutral-500" dateTime={post.date}>
+              <time className="text-sm text-neutral-600 dark:text-neutral-400" dateTime={post.date}>
                 {formatDate(post.date)}
               </time>
             )}
@@ -70,7 +70,7 @@ export default async function BlogPost(
             {post.title}
           </h1>
           {post.author && (
-            <p className="mt-2 text-sm text-neutral-500">By {post.author}</p>
+            <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">By {post.author}</p>
           )}
 
           <div className="mt-6 border-y border-black/5 dark:border-white/5 py-3">
@@ -91,7 +91,7 @@ export default async function BlogPost(
         <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
           {related.length > 0 && (
             <div>
-              <h2 className="font-heading text-sm font-semibold uppercase tracking-wide text-neutral-500">
+              <h2 className="font-heading text-sm font-semibold uppercase tracking-wide text-neutral-600 dark:text-neutral-400">
                 Related posts
               </h2>
               <ul className="mt-4 space-y-4">
@@ -105,7 +105,7 @@ export default async function BlogPost(
                         {r.title}
                       </span>
                       {r.date && (
-                        <span className="mt-0.5 block text-xs text-neutral-500">
+                        <span className="mt-0.5 block text-xs text-neutral-600 dark:text-neutral-400">
                           {formatDate(r.date)}
                         </span>
                       )}

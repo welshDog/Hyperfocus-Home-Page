@@ -62,7 +62,7 @@ const tools: Tool[] = [
 export function FooterToolStack() {
   return (
     <section aria-label="Tools this site is built with">
-      <p className="text-xs font-medium uppercase tracking-widest text-neutral-500 dark:text-neutral-500">
+      <p className="text-xs font-medium uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
         Built with
       </p>
       <ul className="mt-3 flex flex-wrap gap-1">
@@ -73,7 +73,7 @@ export function FooterToolStack() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={tool.name}
-              className="flex h-11 w-11 items-center justify-center rounded-lg text-neutral-400 transition-colors hover:text-brand focus-visible:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 dark:text-neutral-500 dark:hover:text-brand-200 dark:focus-visible:text-brand-200 motion-reduce:transition-none"
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-neutral-600 transition-colors hover:text-brand focus-visible:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 dark:text-neutral-400 dark:hover:text-brand-200 dark:focus-visible:text-brand-200 motion-reduce:transition-none"
             >
               <svg
                 viewBox="0 0 24 24"

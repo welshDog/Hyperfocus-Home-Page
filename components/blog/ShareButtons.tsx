@@ -44,7 +44,7 @@ export function ShareButtons({ title, slug }: { title: string; slug: string }) {
 
   return (
     <div className="flex items-center gap-2">
-      <span className="mr-1 text-sm font-medium text-neutral-500">Share</span>
+      <span className="mr-1 text-sm font-medium text-neutral-600 dark:text-neutral-400">Share</span>
       {links.map(({ label, href, Icon }) => (
         <a
           key={label}
@@ -52,7 +52,7 @@ export function ShareButtons({ title, slug }: { title: string; slug: string }) {
           aria-label={label}
           target="_blank"
           rel="noopener noreferrer"
-          className="touch-target inline-flex items-center justify-center rounded-lg text-neutral-500 hover:text-brand hover:bg-brand/10 dark:text-neutral-400 dark:hover:text-brand-200 dark:hover:bg-brand-300/10 transition-colors"
+          className="touch-target inline-flex items-center justify-center rounded-lg text-neutral-600 hover:text-brand hover:bg-brand/10 dark:text-neutral-400 dark:hover:text-brand-200 dark:hover:bg-brand-300/10 transition-colors"
         >
           <Icon className="h-5 w-5" />
         </a>
@@ -61,7 +61,7 @@ export function ShareButtons({ title, slug }: { title: string; slug: string }) {
         type="button"
         onClick={copy}
         aria-label="Copy link"
-        className="touch-target inline-flex items-center justify-center rounded-lg text-neutral-500 hover:text-brand hover:bg-brand/10 dark:text-neutral-400 dark:hover:text-brand-200 dark:hover:bg-brand-300/10 transition-colors"
+        className="touch-target inline-flex items-center justify-center rounded-lg text-neutral-600 hover:text-brand hover:bg-brand/10 dark:text-neutral-400 dark:hover:text-brand-200 dark:hover:bg-brand-300/10 transition-colors"
       >
         {copied ? (
           <Check className="h-5 w-5 text-brand dark:text-brand-200" />

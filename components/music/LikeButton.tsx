@@ -73,10 +73,9 @@ export function LikeButton({
       type="button"
       onClick={toggle}
       aria-pressed={liked}
-      aria-label={liked ? 'Unlike this track' : 'Like this track'}
       className={cn(
         'group inline-flex items-center justify-center gap-1.5 rounded-lg font-medium tabular-nums',
-        'text-neutral-500 hover:text-brand dark:text-neutral-400 dark:hover:text-brand-200',
+        'text-neutral-600 hover:text-brand dark:text-neutral-400 dark:hover:text-brand-200',
         'transition-colors active:scale-[0.94]',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60',
         liked && 'text-brand dark:text-brand-200',
@@ -96,7 +95,9 @@ export function LikeButton({
           justLiked && 'scale-125',
         )}
       />
+      <span className="sr-only">Like this track, </span>
       <span>{count}</span>
+      <span className="sr-only">{count === 1 ? ' like' : ' likes'}</span>
     </button>
   )
 }

@@ -35,7 +35,7 @@ export function ProductGallery({
             className="object-cover"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-neutral-400">
+          <div className="flex h-full items-center justify-center text-neutral-600 dark:text-neutral-400">
             <ImageIcon className="h-12 w-12" />
           </div>
         )}

@@ -70,7 +70,7 @@ export async function Footer() {
                 aria-label={label}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="touch-target inline-flex items-center justify-center rounded-lg text-neutral-500 hover:text-brand dark:text-neutral-400 dark:hover:text-brand-200 transition-colors"
+                className="touch-target inline-flex items-center justify-center rounded-lg text-neutral-600 hover:text-brand dark:text-neutral-400 dark:hover:text-brand-200 transition-colors"
               >
                 <Icon className="h-5 w-5" />
               </a>
@@ -87,13 +87,13 @@ export async function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-black/5 dark:border-white/5 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-neutral-600 dark:text-neutral-400">
             © {new Date().getFullYear()} WelshDog Designs · Hyperfocus Zone Ltd
           </p>
           {/* Easter egg: "Made with ♥" links to hidden Mission Control */}
           <Link
             href="/admin"
-            className="group inline-flex items-center gap-1 text-xs text-neutral-400 hover:text-brand transition-colors"
+            className="group inline-flex items-center gap-1 text-xs text-neutral-600 dark:text-neutral-400 hover:text-brand transition-colors"
           >
             Made in South Wales, with care
             <Heart className="h-3 w-3 group-hover:fill-brand group-hover:text-brand transition-colors" />
