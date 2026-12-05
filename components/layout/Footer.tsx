@@ -3,6 +3,7 @@ import { Github, Heart, Rocket, Orbit } from 'lucide-react'
 import { ListenWhileBrowse } from '@/components/layout/ListenWhileBrowse'
 import { FooterToolStack } from '@/components/layout/FooterToolStack'
 import { getHomepagePlaylistTracks } from '@/lib/playlist'
+import { FooterDog } from '@/components/hyper/FooterDog'
 
 const nav = [
   { href: '/shop', label: 'Shop' },
@@ -32,7 +33,8 @@ const socials = [
 export async function Footer() {
   const tracks = await getHomepagePlaylistTracks(3)
   return (
-    <footer className="border-t border-black/5 dark:border-white/5 bg-paper dark:bg-ink">
+    <footer className="relative overflow-hidden border-t border-black/5 dark:border-white/5 bg-paper dark:bg-ink">
+      <FooterDog />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-xs">
