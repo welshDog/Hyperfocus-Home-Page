@@ -4,7 +4,7 @@
 
 **Repo:** welshDog/Hyperfocus-Home-Page
 **Live site:** https://welshdog.shop
-**Stack:** Next.js 15.5.19 (App Router) / Supabase / Vercel / Docker (standalone)
+**Stack:** Next.js 15.5.29 (App Router) / Supabase / Vercel / Docker (standalone)
 **Branch:** main
 **Owner:** Lyndon Williams — Llanelli, South Wales 🏴󠁧󠁢󠁷󠁬󠁳󠁥
 **Tone:** Neurodivergent-first. Playful. Honest. Zero corporate fluff.
@@ -40,9 +40,9 @@ Admin ("Mission Control") lives under the `(admin)` route group — see
   imported and active, priced £19–£45
 - The original 19 lines (3D prints, mugs, gifts, bundles) are in with real
   £ prices (£4.99–£31.99)
-- `supabase/seed.sql` is a **historical draft that was never run** — the real
-  catalogue was built through Mission Control + the bulk importer. Do not
-  treat `seed.sql` as the source of truth; the DB is.
+- The real catalogue was built through Mission Control + the bulk importer.
+  The old `supabase/seed.sql` draft (never run) was deleted 2026-12-05; it is
+  in git history if ever needed. The DB is the source of truth for data.
 
 ### Mission Control works — you can add products through the UI
 
@@ -59,28 +59,28 @@ Admin ("Mission Control") lives under the `(admin)` route group — see
 - New products default to `active = false`. Set price + stock, then flip
   **Active** to publish to the shop.
 
-### Schema drift — the live DB is AHEAD of `supabase/migrations/`
+### Schema drift — CAPTURED in `0005_capture_live_drift.sql` (2026-12-05)
 
-Migrations stop at `0003`. The live DB additionally has (added via the
-Supabase dashboard, never captured as a migration):
+These were added by hand in the Supabase dashboard. They are now written down
+in `supabase/migrations/0005_capture_live_drift.sql` (checked against the live
+schema). That file is already live — it is for rebuilds, not for running
+against jnrk:
 
 - `products.external_url` — external buy link (e.g. Teemill); when set, the
   shop links out instead of running Stripe checkout
 - `products.teemill_variant_id` — variant to fulfil when sold via our Stripe
 - `orders.amount`, `orders.fulfilled`, `orders.teemill_order_id`
 - `orders.status` CHECK also allows `needs_fulfilment`
-- Storage buckets `product-images` and `music`
+- Storage bucket `product-images` (`music` is created in `0002`)
 
-If you ever rebuild this DB from `supabase/migrations/`, it will be missing
-all of the above and Mission Control will break. Capture these as `0004_*`
-before any rebuild. **Do not rebuild the live DB** — it is healthy and
+Any NEW dashboard change must also get its own migration file, or the
+repo drifts again. **Do not rebuild the live DB** — it is healthy and
 holds real orders/catalogue.
 
 ### Other current state
 
-- **Next.js:** 15.5.19. Commit `ed58dd1` tried v16 — rolled back, we are on
-  15.x. (`next.config.js` has a duplicate `output: 'standalone'` line —
-  harmless, worth tidying.)
+- **Next.js:** 15.5.29 (security patch, PR #5, 2026-12-05). Commit `ed58dd1`
+  tried v16 — rolled back, we are on 15.x.
 - **Docker:** `Dockerfile` + `.dockerignore` + `output: 'standalone'` — prod
   image ~140MB.
 - **Blog:** 32 markdown files in `content/`, 2 rows in `blog_posts` (DB
@@ -96,14 +96,8 @@ holds real orders/catalogue.
 
 **No approved next feature. Ask Lyndz before starting anything new.**
 
-Known loose ends (NOT approved — flag, don't just do):
-
-- Capture the schema drift above as `supabase/migrations/0004_*.sql`
-- `README.md` is badly stale (wrong routes, "Printful shop", old blog count)
-- `.env.local.example` says `welshdog.designs` — the live site is
-  `welshdog.shop` (`NEXT_PUBLIC_SITE_URL` is already correct in `.env.local`)
-- `supabase/seed.sql` header still says "NOT YET RUN / 19 products" — either
-  delete it or rewrite it to reflect the 46 live rows
+The 2026-09 loose ends (schema drift, stale README, env example domain,
+seed.sql) were all cleared on 2026-12-05.
 
 ---
 
@@ -167,7 +161,7 @@ Vault: github.com/welshDog/HYPER-SILLs-By-WelshDog
 
 ## 🚫 Hard Rules — Never Break These
 
-- Next.js stays on 15.x (currently 15.5.19, upgraded from 14 in the 2026-06
+- Next.js stays on 15.x (currently 15.5.29, upgraded from 14 in the 2026-06
   security audit) — NO major upgrades without explicit human sign-off, and
   NEVER downgrade back to 14
 - Frontmatter parsing uses the `yaml` package + local parser — gray-matter
@@ -200,8 +194,7 @@ Vault: github.com/welshDog/HYPER-SILLs-By-WelshDog
 | `lib/products.ts` | Public shop queries + `SHOP_CATEGORIES` |
 | `components/admin/` | Admin UI — `ProductForm`, `Sidebar`, tables, `AgentsLab` |
 | `tools/hyper-import/` | Bulk product importer — 11 platform adapters, `ImportWizard` |
-| `supabase/migrations/` | `0001` init · `0002` playlist_tracks · `0003` track_interactions (⚠️ live DB is ahead — see Ground Truth) |
-| `supabase/seed.sql` | Historical draft — NEVER run against live |
+| `supabase/migrations/` | `0001` init · `0002` playlist_tracks · `0003` track_interactions · `0004` rate_limits · `0005` captured dashboard drift |
 | `content/` | Blog markdown (32 files) |
 | `exports/teemill-products.json` | 27-product Teemill feed snapshot (already imported) |
 | `types/index.ts` | Shared domain types — mirrors the LIVE schema, not the migrations |

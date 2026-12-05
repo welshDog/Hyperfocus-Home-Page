@@ -1,51 +1,58 @@
-# ⚡ Hyperfocus Zone — Home Page
+# 🐕 WelshDog Designs — welshdog.shop
 
 > Built by a neurodivergent mind, for neurodivergent minds. 🏴󠁧󠁢󠁷󠁬󠁳󠁿
 
-Live: Coming soon — Vercel deploy incoming!
+**Live:** https://welshdog.shop
 
-## 🚀 Quick Start
+A neurodivergent-first shop, blog, music page and white-label shop engine.
+Agents and new contributors: read [`AGENT-START.md`](AGENT-START.md) first.
+
+## 🚀 Quick start
 
 ```bash
 npm install
+cp .env.local.example .env.local   # then fill in the values
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+Open http://localhost:3000
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Local dev server |
+| `npm run build` | Production build |
+| `npm run typecheck` | TypeScript check |
+| `npm test` | Vitest tests (Stripe webhook, rate limit, admin actions) |
+| `npm run audit:playlist` | Checks playlist DB rows match files in Storage |
+
+CI runs typecheck, tests, build and `npm audit` on every PR.
 
 ## 🗂️ Routes
 
 | Route | Page |
-|-------|------|
-| `/` | Hero + Ecosystem Hub |
-| `/about` | WelshDog origin story |
-| `/blog` | All 26 migrated blogs |
-| `/blog/[slug]` | Individual blog posts |
-| `/hyperfocus-zone` | AI tools + courses |
-| `/neurovariance` | ND mission + designs |
-| `/welsh-zone` | Welsh content 🏴󠁧󠁢󠁷󠁬󠁳󠁿 |
-| `/shop` | Merch (Printful) |
-| `/3d-printing` | 3D print showcase |
-| `/designs` | Full design gallery |
-| `/gen-x` | Gen X collection |
-| `/community` | Discord + BROski$ |
+|---|---|
+| `/` | Home |
+| `/shop` · `/shop/[slug]` | Shop + product pages (Stripe checkout or external link) |
+| `/blog` · `/blog/[slug]` | Blog (markdown in `content/blog/`) |
+| `/music` | Playlist with likes, comments and play counts |
+| `/about` | The WelshDog story |
+| `/white-label` | The shop engine, for others to own |
 | `/contact` | Get in touch |
+| `/admin` | Mission Control (Supabase login, `ADMIN_EMAILS` allowlist) |
 
-## 🎨 Design System (ND-First)
+## 🏗️ Built with
 
-- Font: OpenDyslexic / Lexend
-- Background: `#F5F5F5` (off-white, reduces glare)
-- Line height: 1.8
-- Base unit: 8px grid
-- Max 7 items per view (working memory limit)
-
-## 🏗️ Built With
-
-- Next.js 14 (App Router)
-- TypeScript
+- Next.js 15 (App Router) + TypeScript
 - Tailwind CSS
-- Vercel (hosting)
+- Supabase (database, auth, storage)
+- Stripe (card payments) + Teemill (apparel fulfilment)
+- Vercel (hosting) · Docker standalone image also available
+
+## 🗄️ Database
+
+Schema lives in `supabase/migrations/`. The live database is the source of
+truth for data: never drop or recreate tables. See `AGENT-START.md`.
 
 ---
 
-Built by a dyslexic Welsh dev with ADHD. 88 repos. One ecosystem. Zero apologies. 👊❤️‍🔥
+Built by a dyslexic Welsh dev with ADHD. Zero apologies. 👊❤️‍🔥
