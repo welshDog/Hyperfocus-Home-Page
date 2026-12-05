@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Zap } from 'lucide-react'
 import { hyperStore, useHyper } from '@/lib/hyper/store'
+import { sound } from '@/lib/hyper/sound'
 
 // "Built for brains that don't switch off… so switch it ON."
 export function HyperSwitch({ wide = false }: { wide?: boolean }) {
@@ -13,6 +14,7 @@ export function HyperSwitch({ wide = false }: { wide?: boolean }) {
     const next = !hyper
     hyperStore.setHyper(next)
     if (next) {
+      sound.play('power')
       setPulse(true)
       window.setTimeout(() => setPulse(false), 450)
     }
