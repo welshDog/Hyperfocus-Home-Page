@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/lib/og'
 import { Check } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
@@ -11,6 +12,12 @@ export const metadata: Metadata = {
   title: 'White-Label Shop',
   description:
     'Own the engine. Get the same neurodivergent-first shop stack — branded, wired for payments, ready to sell.',
+  openGraph: {
+    title: 'White-Label Shop · WelshDog Designs',
+    description:
+      'Own the engine. Get the same neurodivergent-first shop stack — branded, wired for payments, ready to sell.',
+    images: [ogImage('Own the engine. Your own shop, built like this one.', 'White-Label')],
+  },
 }
 
 // `timeline` / `support` are null until Lyndz confirms them — the comparison

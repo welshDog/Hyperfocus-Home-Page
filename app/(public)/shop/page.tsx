@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/lib/og'
 import { PackageOpen } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { ButtonLink } from '@/components/ui/Button'
@@ -12,6 +13,12 @@ export const metadata: Metadata = {
   title: 'Shop',
   description:
     'Original 3D-printed gear, mugs, and personalised gifts from WelshDog Designs.',
+  openGraph: {
+    title: 'Shop · WelshDog Designs',
+    description:
+      'Original 3D-printed gear, mugs, and personalised gifts from WelshDog Designs.',
+    images: [ogImage('Original gear from the workshop', 'Shop')],
+  },
 }
 
 export default async function ShopPage(
