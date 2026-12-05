@@ -1,6 +1,6 @@
 # HYPER MODE + easter eggs — design
 
-Date: 2026-12-05 · Status: draft, awaiting Lyndz's approval
+Date: 2026-12-05 · Status: APPROVED by Lyndz 2026-12-05 ("do what you think best")
 
 ## Intent
 
@@ -110,8 +110,9 @@ a **"Certified Hyperfocus Brain"** badge and a share-card. The proposed list:
 3. **Click the logo 7 times:** the dot in "WelshDog." turns into a dog.
 4. **Footer dog:** a small pixel dog occasionally trots across the footer.
    Click it to catch it.
-5. **Hidden track** in the music player. *(Needs Lyndz to pick the track,
-   see open questions.)*
+5. **Secret anthem:** a hidden chiptune "WelshDog anthem" played by the
+   Web Audio engine (no audio file). Triggered by clicking the music
+   player's "Listen while you browse" heading 3 times.
 6. **Console message** for developers: an ASCII WelshDog + a hiring/
    white-label line + a hint.
 7. **404 page** turned into a mini secret (the lost-dog page).
@@ -154,15 +155,12 @@ motion respected, mobile 375px, light + dark.
 - Egg progress is **per browser** (no accounts).
 - HYPER MODE is **remembered** across visits once switched on.
 
-## Open questions for Lyndz
+## Answers (Lyndz delegated these to Claude, 2026-12-05)
 
-1. **Hidden track:** which song should be the secret track? Or should that
-   egg be skipped for now?
-2. **Prize for finding all eggs:** just the badge and bragging rights, or a
-   real discount code? A discount needs a Stripe coupon, so it would be a
-   separate step.
-3. **The dog:** should I draw a simple pixel dog, or do you have WelshDog
-   mascot art I should use?
+1. **Hidden track:** a generated chiptune anthem instead of a real song.
+2. **Prize:** badge + shareable card only. No discount code (money changes
+   need Lyndz's explicit sign-off).
+3. **Dog:** a hand-made pixel-art SVG dog, drawn in code.
 
 ## Known small bug spotted while reading
 
