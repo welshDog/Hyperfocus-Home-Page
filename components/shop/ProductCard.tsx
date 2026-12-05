@@ -4,6 +4,7 @@ import { ImageIcon, ArrowRight } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import { formatPrice } from '@/lib/utils'
+import { productVtName } from '@/lib/hyper/links'
 import type { Product } from '@/types'
 
 export function ProductCard({ product }: { product: Product }) {
@@ -15,7 +16,10 @@ export function ProductCard({ product }: { product: Product }) {
       className="group block focus-visible:outline-none rounded-2xl"
     >
       <Card interactive className="overflow-hidden h-full flex flex-col">
-        <div className="relative aspect-square bg-neutral-100 dark:bg-neutral-800">
+        <div
+          className="relative aspect-square bg-neutral-100 dark:bg-neutral-800"
+          style={{ viewTransitionName: productVtName(product.slug) }}
+        >
           {cover ? (
             <Image
               src={cover}

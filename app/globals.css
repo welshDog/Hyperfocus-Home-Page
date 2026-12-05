@@ -119,3 +119,14 @@
     @apply min-h-11 min-w-11;
   }
 }
+
+/* View transitions: quick cross-fade between pages; product images morph
+   via per-product view-transition-name (set inline). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+::view-transition-group(*) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

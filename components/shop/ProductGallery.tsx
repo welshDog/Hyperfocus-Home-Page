@@ -4,20 +4,27 @@ import { useState } from 'react'
 import Image from 'next/image'
 import { ImageIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { productVtName } from '@/lib/hyper/links'
 
 export function ProductGallery({
   images,
   name,
+  slug,
 }: {
   images: string[]
   name: string
+  /** Enables the card → page image morph. */
+  slug?: string
 }) {
   const [active, setActive] = useState(0)
   const hasImages = images.length > 0
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative aspect-square overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800">
+      <div
+        className="relative aspect-square overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800"
+        style={slug ? { viewTransitionName: productVtName(slug) } : undefined}
+      >
         {hasImages ? (
           <Image
             src={images[active]}
