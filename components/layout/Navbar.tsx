@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
+import { HyperSwitch } from '@/components/hyper/HyperSwitch'
 import { ButtonLink } from '@/components/ui/Button'
 
 const links = [
@@ -44,6 +45,7 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <HyperSwitch />
           <ThemeToggle />
           <ButtonLink href="/shop" size="sm" className="hidden sm:inline-flex">
             Shop Now
@@ -64,7 +66,7 @@ export function Navbar() {
       <div
         className={cn(
           'md:hidden overflow-hidden border-t border-black/5 dark:border-white/5 transition-[max-height] duration-200',
-          open ? 'max-h-80' : 'max-h-0',
+          open ? 'max-h-96' : 'max-h-0',
         )}
       >
         <ul className="flex flex-col gap-1 px-4 py-3">
@@ -79,6 +81,9 @@ export function Navbar() {
               </Link>
             </li>
           ))}
+          <li className="mt-1 border-t border-black/5 pt-2 dark:border-white/5">
+            <HyperSwitch wide />
+          </li>
         </ul>
       </div>
     </header>

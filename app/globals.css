@@ -163,3 +163,86 @@
     display: none;
   }
 }
+
+/* ───────────────────── FX layer 2: HYPER MODE ─────────────────────
+   Switched by data-hyper="on" on <html>. Reduced-motion visitors keep the
+   colours but lose the motion. Nothing flashes more than 3x a second. */
+html[data-hyper='on'] {
+  --hyper-a: #00f0ff;
+  --hyper-b: #ff2bd6;
+}
+html[data-hyper='on'] h1,
+html[data-hyper='on'] h2 {
+  text-shadow:
+    0 0 18px rgb(0 240 255 / 0.35),
+    0 0 2px rgb(255 43 214 / 0.35);
+}
+html[data-hyper='on'] .shimmer-text {
+  background-image: linear-gradient(100deg, #00f0ff 0%, #01696f 30%, #ff2bd6 55%, #00f0ff 100%);
+}
+html[data-hyper='on'] ::selection {
+  background: #ff2bd6;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-hyper='on'] .shimmer-text {
+    animation:
+      wd-shimmer 3s ease-in-out infinite,
+      wd-hue 20s linear infinite;
+  }
+  /* One-shot glitch as headings arrive (never loops). */
+  html[data-hyper='on'] h1,
+  html[data-hyper='on'] h2 {
+    animation: wd-glitch 600ms steps(1, end) 1 both;
+  }
+  @supports (animation-timeline: view()) {
+    html[data-hyper='on'] .reveal h2 {
+      animation: wd-glitch linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+  }
+  .hyper-switch[data-pulse='true'] {
+    animation: wd-power 450ms ease-out 1;
+  }
+}
+
+@keyframes wd-hue {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+@keyframes wd-glitch {
+  0% {
+    clip-path: inset(0 0 60% 0);
+    translate: -2px 0;
+    text-shadow: 2px 0 var(--hyper-a), -2px 0 var(--hyper-b);
+  }
+  33% {
+    clip-path: inset(40% 0 20% 0);
+    translate: 2px 0;
+    text-shadow: -2px 0 var(--hyper-a), 2px 0 var(--hyper-b);
+  }
+  66% {
+    clip-path: inset(70% 0 0 0);
+    translate: -1px 0;
+  }
+  100% {
+    clip-path: none;
+    translate: 0 0;
+  }
+}
+@keyframes wd-power {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgb(0 240 255 / 0.7);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 14px rgb(0 240 255 / 0);
+  }
+}
