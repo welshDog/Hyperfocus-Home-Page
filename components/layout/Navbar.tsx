@@ -1,10 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
+import { HyperSwitch } from '@/components/hyper/HyperSwitch'
+import { PixelDog } from '@/components/hyper/PixelDog'
+import { findEgg } from '@/lib/hyper/find'
 import { ButtonLink } from '@/components/ui/Button'
 
 const links = [
@@ -18,15 +21,34 @@ const links = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
+  // Easter egg: 7 quick clicks on the logo turn its dot into a dog.
+  const [dogLogo, setDogLogo] = useState(false)
+  const clicks = useRef<number[]>([])
+
+  function onLogoClick(e: React.MouseEvent<HTMLAnchorElement>) {
+    const now = Date.now()
+    clicks.current = [...clicks.current.filter((t) => now - t < 3000), now]
+    if (clicks.current.length >= 7 && !dogLogo) {
+      e.preventDefault()
+      setDogLogo(true)
+      findEgg('logo')
+    }
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-black/5 dark:border-white/5 bg-paper/80 dark:bg-ink/80 backdrop-blur-md">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 h-16">
         <Link
           href="/"
-          className="font-heading text-lg font-bold tracking-tight"
+          onClick={onLogoClick}
+          className="inline-flex items-end font-heading text-lg font-bold tracking-tight"
         >
-          WelshDog<span className="text-brand">.</span>
+          WelshDog
+          {dogLogo ? (
+            <PixelDog className="mb-1 ml-0.5 h-4 w-5" title="" />
+          ) : (
+            <span className="text-brand">.</span>
+          )}
         </Link>
 
         {/* Desktop nav */}
@@ -44,6 +66,7 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <HyperSwitch />
           <ThemeToggle />
           <ButtonLink href="/shop" size="sm" className="hidden sm:inline-flex">
             Shop Now
@@ -64,7 +87,7 @@ export function Navbar() {
       <div
         className={cn(
           'md:hidden overflow-hidden border-t border-black/5 dark:border-white/5 transition-[max-height] duration-200',
-          open ? 'max-h-80' : 'max-h-0',
+          open ? 'max-h-96' : 'max-h-0',
         )}
       >
         <ul className="flex flex-col gap-1 px-4 py-3">
@@ -79,6 +102,9 @@ export function Navbar() {
               </Link>
             </li>
           ))}
+          <li className="mt-1 border-t border-black/5 pt-2 dark:border-white/5">
+            <HyperSwitch wide />
+          </li>
         </ul>
       </div>
     </header>

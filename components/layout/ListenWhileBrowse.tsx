@@ -5,6 +5,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { LikeButton } from '@/components/music/LikeButton'
 import { firePlayBeacon } from '@/lib/playBeacon'
 import type { HomepagePlaylistTrack } from '@/lib/playlist'
+import { sound } from '@/lib/hyper/sound'
+import { findEgg } from '@/lib/hyper/find'
 
 export function ListenWhileBrowse({
   tracks,
@@ -18,6 +20,18 @@ export function ListenWhileBrowse({
   const [duration, setDuration] = useState(0)
 
   const current = tracks[index] ?? null
+
+  // Easter egg: 3 quick clicks on the heading play the secret anthem.
+  const headingClicks = useRef<number[]>([])
+  function onHeadingClick() {
+    const now = Date.now()
+    headingClicks.current = [...headingClicks.current.filter((t) => now - t < 1500), now]
+    if (headingClicks.current.length < 3) return
+    headingClicks.current = []
+    audioRef.current?.pause()
+    sound.play('anthem', { force: true })
+    findEgg('anthem')
+  }
   const percent = useMemo(() => {
     if (!duration || duration <= 0) return 0
     return Math.min(100, Math.max(0, (time / duration) * 100))
@@ -88,7 +102,10 @@ export function ListenWhileBrowse({
     <div className="w-full rounded-xl border border-black/5 dark:border-white/5 bg-white/60 dark:bg-white/5 p-4 sm:p-5">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="font-heading text-sm font-semibold">
+          <p
+            className="font-heading text-sm font-semibold"
+            onClick={onHeadingClick}
+          >
             Listen while you browse
           </p>
           {current ? (

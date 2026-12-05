@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Loader2, ShoppingBag } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
@@ -13,6 +13,7 @@ export function BuyButton({
 }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const btnRef = useRef<HTMLButtonElement>(null)
 
   async function checkout() {
     setLoading(true)
@@ -29,7 +30,21 @@ export function BuyButton({
         setLoading(false)
         return
       }
-      window.location.href = data.url
+      const url = data.url
+      // HYPER MODE: confetti, then go. Never holds checkout up > 300ms.
+      if (document.documentElement.dataset.hyper === 'on') {
+        const r = btnRef.current?.getBoundingClientRect()
+        void import('@/lib/hyper/confetti')
+          .then(({ burstConfetti }) => {
+            if (r) burstConfetti(r.left + r.width / 2, r.top + r.height / 2)
+          })
+          .catch(() => {})
+        window.setTimeout(() => {
+          window.location.href = url
+        }, 250)
+        return
+      }
+      window.location.href = url
     } catch {
       setError('Could not reach checkout. Please try again.')
       setLoading(false)
@@ -39,6 +54,7 @@ export function BuyButton({
   return (
     <div className="flex flex-col gap-2">
       <Button
+        ref={btnRef}
         size="lg"
         onClick={checkout}
         disabled={loading || !inStock}
