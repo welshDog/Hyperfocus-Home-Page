@@ -25,7 +25,7 @@ export default async function HomePage() {
           </p>
           <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
             Built for brains that{' '}
-            <span className="text-brand dark:text-brand-200">
+            <span className="shimmer-text text-brand dark:text-brand-200">
               don't switch off
             </span>
             .
@@ -50,7 +50,7 @@ export default async function HomePage() {
       </section>
 
       {/* ────────────────── Featured products ────────────────── */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16">
+      <section className="reveal mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16">
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold sm:text-3xl">Featured</h2>
@@ -95,7 +95,7 @@ export default async function HomePage() {
       </section>
 
       {/* ───────────────────── Manifesto teaser ───────────────────── */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16">
+      <section className="reveal mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16">
         <Card className="p-8 sm:p-12">
           <p className="text-xl font-medium leading-relaxed sm:text-2xl">
             I'm a dyslexic maker with ADHD. I don't do “off
@@ -115,7 +115,7 @@ export default async function HomePage() {
       <SponsorSection />
 
       {/* ─────────────────── White-label teaser ─────────────────── */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-24">
+      <section className="reveal mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-24">
         <div className="rounded-2xl bg-brand px-6 py-12 text-white sm:px-12 sm:py-16">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-xl">

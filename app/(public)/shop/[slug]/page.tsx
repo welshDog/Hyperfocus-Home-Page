@@ -55,7 +55,11 @@ export default async function ProductPage(
       </Link>
 
       <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-2">
-        <ProductGallery images={product.images ?? []} name={product.name} />
+        <ProductGallery
+          images={product.images ?? []}
+          name={product.name}
+          slug={product.slug}
+        />
 
         <div className="flex flex-col">
           <Badge className="self-start">{product.category}</Badge>

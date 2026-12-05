@@ -17,7 +17,7 @@ const inter = Inter({
   display: 'swap',
 })
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://welshdog.designs'
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://welshdog.shop'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -65,6 +65,15 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${inter.variable}`}
     >
+      <head>
+        {/* Apply saved HYPER MODE before first paint (no flash). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{document.documentElement.dataset.hyper=localStorage.getItem('wd-hyper')==='on'?'on':'off'}catch(e){}",
+          }}
+        />
+      </head>
       <body className="font-body bg-paper text-neutral-900 dark:bg-ink dark:text-neutral-50 antialiased">
         <ThemeProvider
           attribute="class"
