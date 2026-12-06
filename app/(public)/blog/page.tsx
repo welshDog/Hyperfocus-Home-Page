@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/lib/og'
 import { Card } from '@/components/ui/Card'
 import { PostCard } from '@/components/blog/PostCard'
 import { BlogCategoryTabs } from '@/components/blog/BlogCategoryTabs'
@@ -9,6 +10,12 @@ export const metadata: Metadata = {
   title: 'Blog',
   description:
     'Honest writing on ADHD, dyslexia, neurodiversity, tech, and the creative life — by Lyndon Williams (WelshDog).',
+  openGraph: {
+    title: 'Blog · WelshDog Designs',
+    description:
+      'Honest writing on ADHD, dyslexia, neurodiversity, tech, and the creative life — by Lyndon Williams (WelshDog).',
+    images: [ogImage('Honest writing on ADHD, dyslexia and the creative life', 'Blog')],
+  },
 }
 
 export default async function BlogIndex(

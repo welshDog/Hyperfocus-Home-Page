@@ -40,17 +40,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'WelshDog Designs',
     description: 'Built for brains that don’t switch off.',
-    url: siteUrl,
     siteName: 'WelshDog Designs',
     type: 'website',
     locale: 'en_GB',
     images: [ogImage('Built for brains that don’t switch off')],
   },
+  // Card type only: X falls back to each page's og:title / og:image, so
+  // product and blog shares show their own card instead of the home one.
   twitter: {
     card: 'summary_large_image',
-    title: 'WelshDog Designs',
-    description: 'Built for brains that don’t switch off.',
-    images: [ogImage('Built for brains that don’t switch off')],
   },
 }
 
