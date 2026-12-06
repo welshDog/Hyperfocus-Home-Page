@@ -10,3 +10,11 @@ first_doc: "CLAUDE.md"
 tier: "LIVE"
 url: "https://welshdog.shop"
 notes: "DDL is dashboard-only — MCP/CLI can't touch jnrk. Stay on Next 15.x"
+
+# --- HYPER BOARD (scripts/hfz_board.py): where it's at + proofs the board really checks ---
+next: "pick the next feature (Stripe live still waits on Companies House)"
+blocked: ""
+updated: 2026-12-06
+proofs:
+  - url_up: https://welshdog.shop
+  - ci_green: { repo: welshDog/Hyperfocus-Home-Page, branch: main }
