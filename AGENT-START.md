@@ -200,7 +200,7 @@ Vault: github.com/welshDog/HYPER-SILLs-By-WelshDog
 | `types/index.ts` | Shared domain types — mirrors the LIVE schema, not the migrations |
 | `.env.local.example` | Env template — never commit real values |
 | `WELSHDOG-SHOP-PLAN.md` | Original master plan — reference only |
-| `POLISH_SPRINT.md` | 2026-06/07 sprint brief — historical, shipped |
+| `docs/history/POLISH_SPRINT.md` | 2026-06/07 sprint brief — historical, shipped |
 
 ### Categories (`SHOP_CATEGORIES` / `ProductCategory`)
 `3D Prints` · `Mugs` · `Gifts` · `Bundles` · `Apparel`

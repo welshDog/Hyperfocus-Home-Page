@@ -24,3 +24,6 @@ dev-server.log
 
 # generated exports (Teemill catalog dump etc — never commit)
 /exports
+
+# Claude Code session memory (local only)
+/.remember/
