@@ -1,8 +1,9 @@
 import Link from 'next/link'
-import { Github, Heart, Rocket, Orbit } from 'lucide-react'
+import { Github, Heart, MessageCircle, Rocket, Orbit } from 'lucide-react'
 import { ListenWhileBrowse } from '@/components/layout/ListenWhileBrowse'
 import { FooterToolStack } from '@/components/layout/FooterToolStack'
 import { getHomepagePlaylistTracks } from '@/lib/playlist'
+import { MESSENGER_URL } from '@/lib/contact'
 import { FooterDog } from '@/components/hyper/FooterDog'
 
 const nav = [
@@ -17,6 +18,7 @@ const nav = [
 // External WelshDog links. All open in a new tab and only point to real,
 // verified destinations (add Instagram / X back when they're real profiles).
 const socials = [
+  { href: MESSENGER_URL, label: 'Chat on Messenger', Icon: MessageCircle },
   { href: 'https://github.com/welshDog', label: 'GitHub', Icon: Github },
   {
     href: 'https://showcase-web-omega.vercel.app/',

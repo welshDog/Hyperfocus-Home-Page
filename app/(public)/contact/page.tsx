@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
-import { Mail, MapPin, MessageSquare } from 'lucide-react'
+import { Mail, MapPin, MessageCircle, MessageSquare } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { ContactForm } from '@/components/ContactForm'
+import { MESSENGER_URL } from '@/lib/contact'
 import { ogImage } from '@/lib/og'
 
 export const metadata: Metadata = {
@@ -37,6 +38,12 @@ export default function ContactPage() {
             <MessageSquare className="mt-0.5 h-5 w-5 text-brand dark:text-brand-200" />
             <span>Want a shop like this? See the{' '}
               <a href="/white-label" className="text-brand underline underline-offset-2 hover:decoration-2 dark:text-brand-200">white-label service</a>.
+            </span>
+          </div>
+          <div className="flex items-start gap-3">
+            <MessageCircle className="mt-0.5 h-5 w-5 text-brand dark:text-brand-200" />
+            <span>Rather chat?{' '}
+              <a href={MESSENGER_URL} target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2 hover:decoration-2 dark:text-brand-200">Message the shop on Messenger</a>.
             </span>
           </div>
           <div className="flex items-start gap-3">

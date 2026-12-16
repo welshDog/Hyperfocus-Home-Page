@@ -35,9 +35,12 @@ Admin ("Mission Control") lives under the `(admin)` route group — see
 
 ### The shop is live and populated — it is NOT a placeholder
 
-- **46 products in the DB** — 37 active, 9 inactive drafts
+- **50 products in the DB** — 12 active, 38 inactive (checked 2026-12-16)
 - All **27 apparel items** (caps, hoodies, tees, "Mug of Tee" range) are
-  imported and active, priced £19–£45
+  imported but switched OFF, priced £19–£45. Ask Lyndz before turning them on
+- **Card payments are OFF on live** (no `STRIPE_SECRET_KEY`). Product pages show
+  an email form instead of Buy Now; signups land in `/admin/leads` as
+  "Shop waitlist". Setting the key and redeploying brings Buy Now back
 - The original 19 lines (3D prints, mugs, gifts, bundles) are in with real
   £ prices (£4.99–£31.99)
 - The real catalogue was built through Mission Control + the bulk importer.
