@@ -23,7 +23,8 @@ export default async function AdminLeads() {
       <header>
         <h1 className="font-heading text-2xl font-bold">Leads</h1>
         <p className="mt-1 text-sm text-neutral-400">
-          {leads.length} demo {leads.length === 1 ? 'request' : 'requests'}
+          {leads.length} {leads.length === 1 ? 'lead' : 'leads'} — demo requests,
+          messages, and people waiting to buy
         </p>
       </header>
 
@@ -42,7 +43,8 @@ export default async function AdminLeads() {
             {leads.length === 0 && (
               <tr>
                 <td colSpan={5} className="px-5 py-10 text-center text-neutral-500">
-                  No demo requests yet — white-label form submissions show here.
+                  No leads yet. Demo requests, contact messages, and people who want
+                  a product will show here.
                 </td>
               </tr>
             )}

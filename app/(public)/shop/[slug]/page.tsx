@@ -1,11 +1,21 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, Check, Truck, ExternalLink } from 'lucide-react'
+import {
+  ArrowLeft,
+  Check,
+  Clock,
+  ExternalLink,
+  MessageCircle,
+  Truck,
+} from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
 import { ButtonLink } from '@/components/ui/Button'
 import { ProductGallery } from '@/components/shop/ProductGallery'
 import { BuyButton } from '@/components/shop/BuyButton'
+import { InterestForm } from '@/components/shop/InterestForm'
+import { MESSENGER_URL } from '@/lib/contact'
+import { isStripeConfigured } from '@/lib/stripe'
 import { getProductBySlug } from '@/lib/products'
 import { formatPrice } from '@/lib/utils'
 
@@ -107,7 +117,11 @@ export default async function ProductPage(
           ) : (
             <>
               <p className="mt-6 inline-flex items-center gap-2 text-sm font-medium">
-                {inStock ? (
+                {!isStripeConfigured ? (
+                  <span className="inline-flex items-center gap-1.5 text-neutral-700 dark:text-neutral-300">
+                    <Clock className="h-4 w-4" /> Online checkout opens soon
+                  </span>
+                ) : inStock ? (
                   <span className="inline-flex items-center gap-1.5 text-brand dark:text-brand-200">
                     <Check className="h-4 w-4" /> In stock
                   </span>
@@ -117,7 +131,12 @@ export default async function ProductPage(
               </p>
 
               <div className="mt-6">
-                <BuyButton productId={product.id} inStock={inStock} />
+                {/* Buy Now comes back by itself once STRIPE_SECRET_KEY is set. */}
+                {isStripeConfigured ? (
+                  <BuyButton productId={product.id} inStock={inStock} />
+                ) : (
+                  <InterestForm productId={product.id} />
+                )}
               </div>
 
               <p className="mt-4 inline-flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
@@ -126,6 +145,16 @@ export default async function ProductPage(
               </p>
             </>
           )}
+
+          <a
+            href={MESSENGER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-flex min-h-[44px] items-center gap-2 self-start text-sm font-medium text-brand underline underline-offset-2 hover:decoration-2 dark:text-brand-200"
+          >
+            <MessageCircle className="h-4 w-4" /> Got a question? Chat on
+            Messenger
+          </a>
         </div>
       </div>
     </div>
