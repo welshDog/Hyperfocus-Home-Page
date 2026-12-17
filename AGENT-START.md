@@ -45,7 +45,7 @@ Admin ("Mission Control") lives under the `(admin)` route group — see
   (Memorable Mistake, Left or Right) are ON at £19 with rewritten descriptions.
   Hoodie and caps are OFF for good (Lyndz no longer makes them)
 - **Prices follow Lyndz's Facebook posts** unless Lyndz says otherwise. Set by
-  Lyndz on 2026-12-17: Mushroom Night Light £30, pencil case £5, live mugs £10,
+  Lyndz on 2026-12-17: Mushroom Night Light £30, pencil case £5, all 6 mugs £10,
   Christmas gift labels £2.50 for 10. Never change a price without Lyndz
 - **Card payments are OFF on live** (no `STRIPE_SECRET_KEY`). Product pages lead
   with **Order on Messenger** (`messengerOrderUrl` in `lib/contact.ts`, shown
