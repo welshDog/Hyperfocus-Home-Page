@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation'
 import {
   ArrowLeft,
   Check,
-  Clock,
   ExternalLink,
   MessageCircle,
   Truck,
@@ -14,7 +13,7 @@ import { ButtonLink } from '@/components/ui/Button'
 import { ProductGallery } from '@/components/shop/ProductGallery'
 import { BuyButton } from '@/components/shop/BuyButton'
 import { InterestForm } from '@/components/shop/InterestForm'
-import { MESSENGER_URL } from '@/lib/contact'
+import { MESSENGER_URL, messengerOrderUrl } from '@/lib/contact'
 import { isStripeConfigured } from '@/lib/stripe'
 import { getProductBySlug } from '@/lib/products'
 import { formatPrice } from '@/lib/utils'
@@ -117,13 +116,10 @@ export default async function ProductPage(
           ) : (
             <>
               <p className="mt-6 inline-flex items-center gap-2 text-sm font-medium">
-                {!isStripeConfigured ? (
-                  <span className="inline-flex items-center gap-1.5 text-neutral-700 dark:text-neutral-300">
-                    <Clock className="h-4 w-4" /> Online checkout opens soon
-                  </span>
-                ) : inStock ? (
+                {inStock ? (
                   <span className="inline-flex items-center gap-1.5 text-brand dark:text-brand-200">
-                    <Check className="h-4 w-4" /> In stock
+                    <Check className="h-4 w-4" />{' '}
+                    {isStripeConfigured ? 'In stock' : 'Order by message'}
                   </span>
                 ) : (
                   <span className="text-neutral-600 dark:text-neutral-400">Currently unavailable</span>
@@ -135,7 +131,27 @@ export default async function ProductPage(
                 {isStripeConfigured ? (
                   <BuyButton productId={product.id} inStock={inStock} />
                 ) : (
-                  <InterestForm productId={product.id} />
+                  <div className="space-y-6">
+                    {inStock && (
+                      <div className="flex flex-col gap-2">
+                        <ButtonLink
+                          href={messengerOrderUrl(product.name, product.slug)}
+                          size="lg"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full sm:w-auto sm:self-start"
+                        >
+                          <MessageCircle className="h-5 w-5" /> Order on
+                          Messenger
+                        </ButtonLink>
+                        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+                          Tell us what you&apos;d like. We&apos;ll confirm the
+                          price, postage and delivery date before you pay.
+                        </p>
+                      </div>
+                    )}
+                    <InterestForm productId={product.id} />
+                  </div>
                 )}
               </div>
 
