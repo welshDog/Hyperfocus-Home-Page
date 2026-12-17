@@ -15,6 +15,14 @@ export function isChristmasOn(now: Date = new Date()): boolean {
   return now < CHRISTMAS_ENDS
 }
 
+/** After Christmas Day the six Christmas products count as switched off
+ *  everywhere on the public site (shop, home, product pages), as if they
+ *  were switched off in Mission Control. Mission Control itself still shows
+ *  them, so they can be switched back on by moving CHRISTMAS_ENDS next year. */
+export function hiddenSeasonalSlugs(now: Date = new Date()): string[] {
+  return isChristmasOn(now) ? [] : CHRISTMAS_ITEMS.map((i) => i.slug)
+}
+
 /** Pair live products with their short labels, in the order above.
  *  Anything switched off in Mission Control simply drops out. */
 export function pickChristmasItems<T extends { slug: string }>(products: T[]) {

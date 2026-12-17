@@ -1,5 +1,9 @@
 import { createServerClient } from '@/lib/supabase'
 import type { Product } from '@/types'
+import { hiddenSeasonalSlugs } from '@/lib/christmas'
+
+/** PostgREST list for `.not('slug', 'in', …)`. Slugs are lowercase words and dashes. */
+const slugList = (slugs: string[]) => `(${slugs.join(',')})`
 
 /** Category filter tabs for the shop. 'All' is a UI-only pseudo-category. */
 export const SHOP_CATEGORIES = [
@@ -19,10 +23,15 @@ export async function getFeaturedProducts(limit = 3): Promise<Product[]> {
   const supabase = createServerClient()
   if (!supabase) return []
 
-  const { data, error } = await supabase
+  let query = supabase
     .from('products')
     .select('*')
     .eq('active', true)
+
+  const hidden = hiddenSeasonalSlugs()
+  if (hidden.length) query = query.not('slug', 'in', slugList(hidden))
+
+  const { data, error } = await query
     .order('created_at', { ascending: false })
     .limit(limit)
 
@@ -45,6 +54,9 @@ export async function getProducts(category?: string): Promise<Product[]> {
     query = query.eq('category', category)
   }
 
+  const hidden = hiddenSeasonalSlugs()
+  if (hidden.length) query = query.not('slug', 'in', slugList(hidden))
+
   const { data, error } = await query
   if (error || !data) return []
   return data as Product[]
@@ -52,13 +64,17 @@ export async function getProducts(category?: string): Promise<Product[]> {
 
 /** Active products matching any of these slugs, in no particular order. */
 export async function getProductsBySlugs(slugs: string[]): Promise<Product[]> {
+  const hidden = hiddenSeasonalSlugs()
+  const wanted = slugs.filter((s) => !hidden.includes(s))
+  if (!wanted.length) return []
+
   const supabase = createServerClient()
   if (!supabase) return []
 
   const { data, error } = await supabase
     .from('products')
     .select('*')
-    .in('slug', slugs)
+    .in('slug', wanted)
     .eq('active', true)
 
   if (error || !data) return []
@@ -67,6 +83,8 @@ export async function getProductsBySlugs(slugs: string[]): Promise<Product[]> {
 
 /** Single active product by slug, or null if not found. */
 export async function getProductBySlug(slug: string): Promise<Product | null> {
+  if (hiddenSeasonalSlugs().includes(slug)) return null
+
   const supabase = createServerClient()
   if (!supabase) return null
 
