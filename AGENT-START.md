@@ -35,10 +35,10 @@ Admin ("Mission Control") lives under the `(admin)` route group — see
 
 ### The shop is live and populated — it is NOT a placeholder
 
-- **82 products in the DB** — 12 active, 70 inactive (checked 2026-12-17; 32
-  came from the Facebook page as drafts)
-- All **27 apparel items** (caps, hoodies, tees, "Mug of Tee" range) are
-  imported but switched OFF, priced £19–£45. Ask Lyndz before turning them on
+- **82 products in the DB** — 40 active, 42 inactive (checked 2026-12-17; 32
+  came from the Facebook page)
+- **27 apparel items** (caps, hoodies, tees, "Mug of Tee" range) are imported,
+  2 are ON, priced £19–£45. Ask Lyndz before turning more on
 - **Card payments are OFF on live** (no `STRIPE_SECRET_KEY`). Product pages show
   "Order on Messenger" and an email form instead of Buy Now; signups land in `/admin/leads` as
   "Shop waitlist". Setting the key and redeploying brings Buy Now back

@@ -50,6 +50,21 @@ export async function getProducts(category?: string): Promise<Product[]> {
   return data as Product[]
 }
 
+/** Active products matching any of these slugs, in no particular order. */
+export async function getProductsBySlugs(slugs: string[]): Promise<Product[]> {
+  const supabase = createServerClient()
+  if (!supabase) return []
+
+  const { data, error } = await supabase
+    .from('products')
+    .select('*')
+    .in('slug', slugs)
+    .eq('active', true)
+
+  if (error || !data) return []
+  return data as Product[]
+}
+
 /** Single active product by slug, or null if not found. */
 export async function getProductBySlug(slug: string): Promise<Product | null> {
   const supabase = createServerClient()
