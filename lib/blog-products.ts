@@ -5,6 +5,7 @@ type Pickable = { slug: string; name: string; images: string[] | null }
 
 /** Product-name patterns per blog category, best match first. */
 const MATCHES: Record<string, RegExp[]> = {
+  'Mug of Tee': [/mug of tee/i],
   Dyslexia: [/dyslex/i, /brilliant/i, /can'?t spell/i, /mistake/i, /left or right/i],
   'ADHD & Neurodiversity': [/hyperfocus/i, /neurodivers/i, /adhd/i, /dreamer/i, /outside the box/i, /not normal/i, /fidget/i],
   Personal: [/proud/i, /choose people/i, /fix it/i, /family/i, /photo/i],
@@ -15,6 +16,7 @@ const MATCHES: Record<string, RegExp[]> = {
 /** What a post is about: its title (slug) wins when it names the topic,
  *  e.g. "How I Actually Use AI With Dyslexia" is filed under Tech & AI. */
 export function postTopic(post: { slug: string; category: string }): string {
+  if (/mug-of-tee/i.test(post.slug)) return 'Mug of Tee'
   if (/dyslex/i.test(post.slug)) return 'Dyslexia'
   if (/adhd|hyperfocus|neurodivers/i.test(post.slug)) return 'ADHD & Neurodiversity'
   return post.category
