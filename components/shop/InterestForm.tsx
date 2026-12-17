@@ -53,7 +53,7 @@ export function InterestForm({ productId }: { productId: string }) {
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-2">
       <label htmlFor="interest-email" className="font-heading font-semibold">
-        Want this one? Leave your email.
+        Rather buy on the website? Leave your email.
       </label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <div className="relative sm:flex-1">
@@ -71,7 +71,11 @@ export function InterestForm({ productId }: { productId: string }) {
             className="h-12 w-full rounded-xl border border-black/10 bg-white pl-10 pr-3 text-base text-neutral-900 placeholder:text-neutral-400 focus-visible:border-brand focus-visible:outline-none dark:border-white/10 dark:bg-card dark:text-neutral-100"
           />
         </div>
-        <Button type="submit" size="lg" disabled={state === 'loading'}>
+        <Button
+          type="submit"
+          size="lg"
+          variant="outline"
+          disabled={state === 'loading'}>
           {state === 'loading' ? (
             <Loader2 className="h-5 w-5 animate-spin" aria-label="Saving" />
           ) : (
@@ -83,7 +87,8 @@ export function InterestForm({ productId }: { productId: string }) {
         id="interest-note"
         className="text-sm text-neutral-600 dark:text-neutral-400"
       >
-        I&apos;ll only use it to email you about this product.
+        I&apos;ll email you when online checkout opens, and only about this
+        product.
       </p>
       {state === 'error' && (
         <p role="alert" className="text-sm text-red-600 dark:text-red-400">
