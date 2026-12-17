@@ -106,8 +106,18 @@ holds real orders/catalogue.
   tried v16 — rolled back, we are on 15.x.
 - **Docker:** `Dockerfile` + `.dockerignore` + `output: 'standalone'` — prod
   image ~140MB.
-- **Blog:** 32 markdown files in `content/`, 2 rows in `blog_posts` (DB
-  drafts). File-based posts are the main content path.
+- **Blog:** 33 markdown files in `content/blog/`, **30 public** (2026-12-17),
+  2 rows in `blog_posts` (DB drafts). File-based posts are the main content path.
+  - `published: false` in a post's front matter hides it everywhere public
+    (list, related, sitemap; page 404s). Used on the 3 crypto/NFT posts (PR #22).
+    Delete the line to bring a post back.
+  - Every post ends with a "Made by me, in Wales" box: 3 products matched to the
+    post (`lib/blog-products.ts`: slug wins over category; `mug-of-tee` in the
+    slug gives Mug of Tees). Post pages revalidate hourly.
+  - Newest post: "How I Make a Mug of Tee" (PR #23), written from Lyndz's own
+    answers. Don't invent anecdotes or process steps in posts: ask Lyndz.
+  - 26 old posts have guessed dates (`date_inferred: true`) and 15 are under
+    300 words. Review ideas not done yet: merge thin posts, images per post.
 - **Music:** 8 rows in `playlist_tracks`, `music` bucket live. Managed at
   `/admin/tracks`; comment moderation at `/admin/comments`.
 - **Sponsorship:** `SponsorSection` component + `FUNDING.yml`.
@@ -118,7 +128,7 @@ holds real orders/catalogue.
   Coins once per device (arcade repo PR #6). The answer is in page code: never
   hide anything valuable behind it.
 
-### Shipped 2026-12-16/17 (PRs #15–#20, all merged and live)
+### Shipped 2026-12-16/17 (PRs #15–#23, all merged and live)
 
 | PR | What |
 |----|------|
@@ -128,6 +138,9 @@ holds real orders/catalogue.
 | #18 | Paw-print riddle → arcade bonus |
 | #19 | Christmas products switch themselves off after 25 Dec |
 | #20 | Sitemap rebuilds hourly |
+| #21 | Docs status update |
+| #22 | Blog: crypto/NFT posts hidden, "Made by me" product box on every post |
+| #23 | Blog post "How I Make a Mug of Tee" |
 
 Data changes the same days (no PR, done in the DB with Lyndz's OK in chat):
 32 Facebook products added, prices above, Teemill links cleared, hoodie/caps
@@ -241,7 +254,7 @@ Vault: github.com/welshDog/HYPER-SILLs-By-WelshDog
 | `components/admin/` | Admin UI — `ProductForm`, `Sidebar`, tables, `AgentsLab` |
 | `tools/hyper-import/` | Bulk product importer — 11 platform adapters, `ImportWizard` |
 | `supabase/migrations/` | `0001` init · `0002` playlist_tracks · `0003` track_interactions · `0004` rate_limits · `0005` captured dashboard drift |
-| `content/` | Blog markdown (32 files) |
+| `content/` | Blog markdown (33 files, 30 public) |
 | `exports/teemill-products.json` | 27-product Teemill feed snapshot (imported; Teemill no longer used) |
 | `types/index.ts` | Shared domain types — mirrors the LIVE schema, not the migrations |
 | `.env.local.example` | Env template — never commit real values |

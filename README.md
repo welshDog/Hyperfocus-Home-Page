@@ -22,7 +22,7 @@ Open http://localhost:3000
 | `npm run dev` | Local dev server |
 | `npm run build` | Production build |
 | `npm run typecheck` | TypeScript check |
-| `npm test` | Vitest tests (Stripe webhook, rate limit, admin actions, waitlist, Christmas switch-off, riddle) |
+| `npm test` | Vitest tests (Stripe webhook, rate limit, admin actions, waitlist, Christmas switch-off, riddle, blog hiding + product box) |
 | `npm run audit:playlist` | Checks playlist DB rows match files in Storage |
 
 CI runs typecheck, tests, build and `npm audit` on every PR.
@@ -33,7 +33,7 @@ CI runs typecheck, tests, build and `npm audit` on every PR.
 |---|---|
 | `/` | Home |
 | `/shop` · `/shop/[slug]` | Shop + product pages (Order on Messenger + email waitlist while card payments are off) |
-| `/blog` · `/blog/[slug]` | Blog (markdown in `content/blog/`) |
+| `/blog` · `/blog/[slug]` | Blog (markdown in `content/blog/`; `published: false` hides a post; each post ends with matched products) |
 | `/music` | Playlist with likes, comments and play counts |
 | `/about` | The WelshDog story |
 | `/white-label` | The shop engine, for others to own |
