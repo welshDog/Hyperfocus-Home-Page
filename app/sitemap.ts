@@ -2,6 +2,10 @@ import type { MetadataRoute } from 'next'
 import { getAllPosts } from '@/lib/blog'
 import { getProducts } from '@/lib/products'
 
+// Rebuild hourly so products switched on or off in Mission Control reach Google
+// (it was built once per deploy, so new products were missing).
+export const revalidate = 3600
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://welshdog.designs'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
