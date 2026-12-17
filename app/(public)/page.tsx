@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, Package, Sparkles } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
+import { ChristmasSection } from '@/components/shop/ChristmasSection'
 import { ProductCard } from '@/components/shop/ProductCard'
 import { getFeaturedProducts } from '@/lib/products'
 import { SponsorSection } from '@/components/SponsorSection'
@@ -14,6 +15,9 @@ export default async function HomePage() {
 
   return (
     <>
+      {/* Seasonal: hides itself after Christmas Day */}
+      <ChristmasSection />
+
       {/* ───────────────────────── Hero ───────────────────────── */}
       <section className="relative overflow-hidden">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
