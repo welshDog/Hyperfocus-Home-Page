@@ -5,6 +5,7 @@ import { FooterToolStack } from '@/components/layout/FooterToolStack'
 import { getHomepagePlaylistTracks } from '@/lib/playlist'
 import { MESSENGER_URL } from '@/lib/contact'
 import { FooterDog } from '@/components/hyper/FooterDog'
+import { RiddlePaw } from '@/components/hyper/RiddlePaw'
 
 const nav = [
   { href: '/shop', label: 'Shop' },
@@ -89,9 +90,12 @@ export async function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-black/5 dark:border-white/5 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-neutral-600 dark:text-neutral-400">
-            © {new Date().getFullYear()} WelshDog Designs · Hyperfocus Zone Ltd
-          </p>
+          <div className="flex items-center gap-1">
+            <p className="text-xs text-neutral-600 dark:text-neutral-400">
+              © {new Date().getFullYear()} WelshDog Designs · Hyperfocus Zone Ltd
+            </p>
+            <RiddlePaw />
+          </div>
           {/* Easter egg: "Made with ♥" links to hidden Mission Control */}
           <Link
             href="/admin"
