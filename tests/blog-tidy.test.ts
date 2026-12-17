@@ -13,7 +13,7 @@ describe('hidden blog posts', () => {
     const slugs = getAllPosts().map((p) => p.slug)
     for (const s of HIDDEN) expect(slugs).not.toContain(s)
     expect(slugs).toContain('think-you-might-have-adhd-the-honest-uk-guide')
-    expect(slugs.length).toBe(29)
+    expect(slugs.length).toBe(30)
   })
 
   it('have no page', async () => {
@@ -60,6 +60,12 @@ describe('pickProductsForPost', () => {
     expect(postTopic({ slug: 'how-i-actually-use-ai-with-dyslexia', category: 'Tech & AI' })).toBe('Dyslexia')
     expect(postTopic({ slug: 'the-truth-behind-hyperfocus', category: 'Personal' })).toBe('ADHD & Neurodiversity')
     expect(postTopic({ slug: 'the-best-free-ai-coding-tools-in-2025', category: 'Tech & AI' })).toBe('Tech & AI')
+  })
+
+  it('a Mug of Tee post gets Mug of Tees', () => {
+    expect(postTopic({ slug: 'how-i-make-a-mug-of-tee', category: 'Creativity' })).toBe('Mug of Tee')
+    const picks = pickProductsForPost({ slug: 'how-i-make-a-mug-of-tee', category: 'Creativity' }, SHOP)
+    expect(picks.slice(0, 3).every((p) => /mug of tee/i.test(p.name))).toBe(true)
   })
 
   it('tech posts get 3D prints', () => {
