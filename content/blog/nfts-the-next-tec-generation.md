@@ -1,4 +1,6 @@
 ---
+# Hidden 2026-12-17 (Lyndz): crypto/NFT posts do not fit the brand.
+published: false
 title: 'NFTs: The Next Tech Generation'
 slug: nfts-the-next-tec-generation
 date: '2024-09-17'

@@ -1,4 +1,6 @@
 ---
+# Hidden 2026-12-17 (Lyndz): crypto/NFT posts do not fit the brand.
+published: false
 title: 'What Are Cryptocurrencies, Really?'
 slug: https-cryptocurrencyfacts-com-how-does-cryptocurrency-work-for-beginners
 date: '2024-11-06'

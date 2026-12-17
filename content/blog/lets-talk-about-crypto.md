@@ -1,4 +1,6 @@
 ---
+# Hidden 2026-12-17 (Lyndz): crypto/NFT posts do not fit the brand.
+published: false
 title: Lets Talk about Crypto
 slug: lets-talk-about-crypto
 date: '2024-10-22'
