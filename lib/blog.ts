@@ -40,6 +40,8 @@ export interface PostMeta {
   excerpt: string
   author?: string
   dateInferred?: boolean
+  /** `published: false` in the front matter hides a post everywhere public. */
+  published: boolean
 }
 
 export interface Post extends PostMeta {
@@ -57,15 +59,17 @@ function toMeta(file: string): PostMeta {
     excerpt: data.excerpt ?? '',
     author: data.author,
     dateInferred: data.date_inferred ?? false,
+    published: data.published !== false,
   }
 }
 
-/** All posts, newest first. */
+/** All published posts, newest first. Posts with `published: false` are left out. */
 export function getAllPosts(): PostMeta[] {
   if (!existsSync(BLOG_DIR)) return []
   return readdirSync(BLOG_DIR)
     .filter((f) => f.endsWith('.md'))
     .map(toMeta)
+    .filter((p) => p.published)
     .sort((a, b) => (a.date < b.date ? 1 : -1))
 }
 
@@ -81,6 +85,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   const file = join(BLOG_DIR, `${slug}.md`)
   if (!existsSync(file)) return null
   const { data, content } = matter(readFileSync(file, 'utf8'))
+  if (data.published === false) return null
   const processed = await remark().use(html).process(content)
   return {
     ...toMeta(`${slug}.md`),

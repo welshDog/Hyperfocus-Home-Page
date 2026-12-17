@@ -6,9 +6,13 @@ import { Badge } from '@/components/ui/Badge'
 import { Card } from '@/components/ui/Card'
 import { ShareButtons } from '@/components/blog/ShareButtons'
 import { SubscribeForm } from '@/components/blog/SubscribeForm'
+import { PostProducts } from '@/components/blog/PostProducts'
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog'
 import { formatDate } from '@/lib/utils'
 import { ogImage } from '@/lib/og'
+
+// Hourly, so the product box at the end keeps live prices and drops switched-off products.
+export const revalidate = 3600
 
 export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }))
@@ -81,6 +85,8 @@ export default async function BlogPost(
             className="prose prose-neutral dark:prose-invert mt-8 max-w-none prose-headings:font-heading prose-a:text-brand"
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           />
+
+          <PostProducts slug={post.slug} category={post.category} />
 
           <div className="mt-10 border-t border-black/5 dark:border-white/5 pt-6">
             <ShareButtons title={post.title} slug={post.slug} />
