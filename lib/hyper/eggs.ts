@@ -8,6 +8,7 @@ export const EGG_IDS = [
   'console',
   'lost',
   'sleep',
+  'riddle',
 ] as const
 
 export type EggId = (typeof EGG_IDS)[number]
@@ -25,6 +26,7 @@ export const EGGS: Record<EggId, { title: string; hint: string }> = {
   console: { title: 'Dev Mode', hint: 'Developers, check your console.' },
   lost: { title: 'Lost Dog', hint: "Try a page that doesn't exist." },
   sleep: { title: 'Power Nap', hint: 'Leave HYPER MODE alone for a minute.' },
+  riddle: { title: 'Riddle Solver', hint: 'A paw print hides near the bottom of every page.' },
 }
 
 export const KONAMI = [

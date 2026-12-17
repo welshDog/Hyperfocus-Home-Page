@@ -6,7 +6,7 @@ function typeAll(feed: (k: string, e: boolean) => string | null, keys: string[],
 }
 
 describe('EGGS registry', () => {
-  it('has a title and hint for exactly the 8 egg ids', () => {
+  it('has a title and hint for exactly the 9 egg ids', () => {
     expect(Object.keys(EGGS).sort()).toEqual([...EGG_IDS].sort())
     for (const id of EGG_IDS) {
       expect(EGGS[id].title.length).toBeGreaterThan(0)
