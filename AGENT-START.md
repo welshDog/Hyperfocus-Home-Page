@@ -28,22 +28,40 @@ Admin ("Mission Control") lives under the `(admin)` route group — see
 
 ---
 
-## ✅ GROUND TRUTH — verified live 2026-09-06
+## ✅ GROUND TRUTH — verified live 2026-12-17
 
 > This replaces the old 2026-07 session handoff. Checked against the live
 > Supabase project `jnrkrnzeqeupjumkvobz` and the deployed site.
 
 ### The shop is live and populated — it is NOT a placeholder
 
-- **82 products in the DB** — 40 active, 42 inactive (checked 2026-12-17; 32
-  came from the Facebook page)
-- **27 apparel items** (caps, hoodies, tees, "Mug of Tee" range) are imported,
-  2 are ON, priced £19–£45. Ask Lyndz before turning more on
-- **Card payments are OFF on live** (no `STRIPE_SECRET_KEY`). Product pages show
-  "Order on Messenger" and an email form instead of Buy Now; signups land in `/admin/leads` as
-  "Shop waitlist". Setting the key and redeploying brings Buy Now back
-- The original 19 lines (3D prints, mugs, gifts, bundles) are in with real
-  £ prices (£4.99–£31.99)
+- **82 products in the DB: 62 active, 20 inactive** (checked 2026-12-17 evening).
+  Active by category: Apparel 24, 3D Prints 21, Gifts 14, Mugs 2, Bundles 1.
+  Active prices £2–£30. 32 products came from the Facebook page on 2026-12-16
+- **Lyndz makes everything by hand. Teemill is no longer used** (2026-12-17).
+  No product has an `external_url` any more, so no page shows "Buy on Teemill".
+  The 22 "Mug of Tee" products (a mug with a T-shirt inside) are all ON at £20;
+  the "Mug of Tee Bundle" (£20) is OFF because it has no photo. Two T-shirts
+  (Memorable Mistake, Left or Right) are ON at £19 with rewritten descriptions.
+  Hoodie and caps are OFF for good (Lyndz no longer makes them)
+- **Prices follow Lyndz's Facebook posts** unless Lyndz says otherwise. Set by
+  Lyndz on 2026-12-17: Mushroom Night Light £30, pencil case £5, all 6 mugs £10,
+  Christmas gift labels £2.50 for 10. Never change a price without Lyndz
+- **Card payments are OFF on live** (no `STRIPE_SECRET_KEY`). Product pages lead
+  with **Order on Messenger** (`messengerOrderUrl` in `lib/contact.ts`, shown
+  when stock > 0) and an email form second; signups land in `/admin/leads` as
+  "Shop waitlist". Setting the key and redeploying brings Buy Now back.
+  Before that: checkout charges **no postage** yet (Facebook prices are
+  "+ £2–£3 postage, or free pickup in Llanelli"). Fix that first
+- **Christmas (2026):** `lib/christmas.ts` holds `CHRISTMAS_ENDS`
+  (2026-12-26 00:00 UK) and the 6 Christmas slugs. Until then a
+  "Christmas gifts, made in Wales" block sits above the home hero. From that
+  moment the block hides AND the 6 products count as switched off everywhere
+  public (`hiddenSeasonalSlugs()` in `lib/products.ts`; pages 404, sitemap
+  drops them). The DB still says `active = true`, so Mission Control shows
+  them ON. Next Christmas: move `CHRISTMAS_ENDS` forward a year
+- **Sitemap** rebuilds hourly (`revalidate = 3600`, PR #20). Pages use
+  `revalidate = 60`
 - The real catalogue was built through Mission Control + the bulk importer.
   The old `supabase/seed.sql` draft (never run) was deleted 2026-12-05; it is
   in git history if ever needed. The DB is the source of truth for data.
@@ -71,7 +89,8 @@ schema). That file is already live — it is for rebuilds, not for running
 against jnrk:
 
 - `products.external_url` — external buy link (e.g. Teemill); when set, the
-  shop links out instead of running Stripe checkout
+  shop links out instead of running Stripe checkout. **Unused since
+  2026-12-17** (all cleared; old links backed up outside the repo)
 - `products.teemill_variant_id` — variant to fulfil when sold via our Stripe
 - `orders.amount`, `orders.fulfilled`, `orders.teemill_order_id`
 - `orders.status` CHECK also allows `needs_fulfilment`
@@ -93,6 +112,26 @@ holds real orders/catalogue.
   `/admin/tracks`; comment moderation at `/admin/comments`.
 - **Sponsorship:** `SponsorSection` component + `FUNDING.yml`.
 - `.hyperfocus.yml` ecosystem manifest added 2026-07-18.
+- **HYPER MODE secrets: 9.** The 9th ("Riddle Solver", PR #18) is a faint 🐾 by
+  the footer © line. Answer "arcade" (`lib/hyper/riddle.ts`) links to
+  `https://hyperfocus-arcade.vercel.app/?gift=welshdog`, which pays +100 Arcade
+  Coins once per device (arcade repo PR #6). The answer is in page code: never
+  hide anything valuable behind it.
+
+### Shipped 2026-12-16/17 (PRs #15–#20, all merged and live)
+
+| PR | What |
+|----|------|
+| #15 | Email waitlist (`/api/interest`) + Messenger links while card payments are off |
+| #16 | "Order on Messenger" as the main product button |
+| #17 | Christmas block at the top of the home page |
+| #18 | Paw-print riddle → arcade bonus |
+| #19 | Christmas products switch themselves off after 25 Dec |
+| #20 | Sitemap rebuilds hourly |
+
+Data changes the same days (no PR, done in the DB with Lyndz's OK in chat):
+32 Facebook products added, prices above, Teemill links cleared, hoodie/caps
+off, T-shirts + Mug of Tee range on.
 
 ---
 
@@ -195,12 +234,15 @@ Vault: github.com/welshDog/HYPER-SILLs-By-WelshDog
 | `lib/supabase.ts` | `createServerClient` (anon reads) + `createAdminClient` (service role) |
 | `lib/supabase/{client,server}.ts` | SSR auth clients |
 | `lib/admin.ts` | `requireAdmin()` — allowlist gate via `ADMIN_EMAILS` |
-| `lib/products.ts` | Public shop queries + `SHOP_CATEGORIES` |
+| `lib/products.ts` | Public shop queries + `SHOP_CATEGORIES` (hides the Christmas items after `CHRISTMAS_ENDS`) |
+| `lib/christmas.ts` | Christmas end date, the 6 Christmas slugs, `hiddenSeasonalSlugs()` |
+| `lib/contact.ts` | `MESSENGER_URL` + `messengerOrderUrl()` |
+| `lib/hyper/riddle.ts` | Footer paw riddle + arcade gift link |
 | `components/admin/` | Admin UI — `ProductForm`, `Sidebar`, tables, `AgentsLab` |
 | `tools/hyper-import/` | Bulk product importer — 11 platform adapters, `ImportWizard` |
 | `supabase/migrations/` | `0001` init · `0002` playlist_tracks · `0003` track_interactions · `0004` rate_limits · `0005` captured dashboard drift |
 | `content/` | Blog markdown (32 files) |
-| `exports/teemill-products.json` | 27-product Teemill feed snapshot (already imported) |
+| `exports/teemill-products.json` | 27-product Teemill feed snapshot (imported; Teemill no longer used) |
 | `types/index.ts` | Shared domain types — mirrors the LIVE schema, not the migrations |
 | `.env.local.example` | Env template — never commit real values |
 | `WELSHDOG-SHOP-PLAN.md` | Original master plan — reference only |

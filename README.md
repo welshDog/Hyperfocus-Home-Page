@@ -22,7 +22,7 @@ Open http://localhost:3000
 | `npm run dev` | Local dev server |
 | `npm run build` | Production build |
 | `npm run typecheck` | TypeScript check |
-| `npm test` | Vitest tests (Stripe webhook, rate limit, admin actions) |
+| `npm test` | Vitest tests (Stripe webhook, rate limit, admin actions, waitlist, Christmas switch-off, riddle) |
 | `npm run audit:playlist` | Checks playlist DB rows match files in Storage |
 
 CI runs typecheck, tests, build and `npm audit` on every PR.
@@ -32,7 +32,7 @@ CI runs typecheck, tests, build and `npm audit` on every PR.
 | Route | Page |
 |---|---|
 | `/` | Home |
-| `/shop` · `/shop/[slug]` | Shop + product pages (Stripe checkout or external link) |
+| `/shop` · `/shop/[slug]` | Shop + product pages (Order on Messenger + email waitlist while card payments are off) |
 | `/blog` · `/blog/[slug]` | Blog (markdown in `content/blog/`) |
 | `/music` | Playlist with likes, comments and play counts |
 | `/about` | The WelshDog story |
@@ -45,7 +45,8 @@ CI runs typecheck, tests, build and `npm audit` on every PR.
 - Next.js 15 (App Router) + TypeScript
 - Tailwind CSS
 - Supabase (database, auth, storage)
-- Stripe (card payments) + Teemill (apparel fulfilment)
+- Stripe (card payments, switched off on live for now)
+- Everything is handmade by Lyndz; orders come in on Messenger
 - Vercel (hosting) · Docker standalone image also available
 
 ## 🗄️ Database

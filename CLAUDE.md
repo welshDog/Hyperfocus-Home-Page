@@ -18,9 +18,15 @@ The North Star: someone lands on the homepage and within 10 seconds knows — th
 
 ---
 
-## ✅ Current Repo Reality — 2026-07-01
+## ✅ Current Repo Reality — updated 2026-12-17
 
 This file contains the original build brief, but the repo is no longer at Phase 1.
+**`AGENT-START.md` is the up-to-date status** (products, prices, Christmas
+switch-off, Messenger ordering, no Teemill). Read it first; it wins over this file.
+
+Quick facts as of 2026-12-17: 62 of 82 products live, every product handmade by
+Lyndz (Teemill no longer used), card payments off so orders come in on
+Messenger, Christmas items hide themselves after 25 Dec.
 
 Current ground truth:
 
