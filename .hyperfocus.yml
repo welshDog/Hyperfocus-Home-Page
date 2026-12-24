@@ -3,7 +3,7 @@
 
 name: "Hyperfocus-Home-Page"
 emoji: "🛒"
-tagline: "**welshdog.shop — the REAL live shop** (46 products, music social, blog, /admin)"
+tagline: "**welshdog.shop — the REAL live shop** (64 live products, music social, blog, /admin)"
 category: "web"
 stack: "Next 15.5 + Supabase (jnrk) + Stripe-test"
 first_doc: "CLAUDE.md"
@@ -12,9 +12,9 @@ url: "https://welshdog.shop"
 notes: "DDL is dashboard-only — MCP/CLI can't touch jnrk. Stay on Next 15.x"
 
 # --- HYPER BOARD (scripts/hfz_board.py): where it's at + proofs the board really checks ---
-next: "pick the next feature (Stripe live still waits on Companies House)"
-blocked: ""
-updated: 2026-12-06
+next: "from 26 December: check the 6 Christmas products switched themselves off"
+blocked: "card payments wait on Companies House"
+updated: 2026-12-24
 proofs:
   - url_up: https://welshdog.shop
   - ci_green: { repo: welshDog/Hyperfocus-Home-Page, branch: main }
